@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hapizza - Build Your Dream Pizza</title>
+    
+    <!-- 1. TAILWIND CSS (Wajib Online) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. AOS ANIMATION (Wajib Online) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Icon Social Media -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Konfigurasi Style Custom -->
+    <style>
+        /* Font Setup */
+        @font-face {
+            font-family: 'Helvetica World';
+            src: local('Helvetica World'), local('Helvetica'), local('Arial'), sans-serif;
+        }
+
+        :root {
+            --color-red: #bc1823;
+            --color-cream: #FDF5E6;
+            --color-white: #FFFFFF;
+            --color-dark: #000000;
+            --color-green: #2E5936;
+        }
+
+        body {
+            font-family: 'Helvetica World', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Warna Custom */
+        .bg-cream { background-color: #ffffff; }
+        .bg-brown { background-color: #bc1823; }
+        .text-brown { color: #bc1823; }
+        
+        /* Tombol & Interaksi */
+        .btn-primary {
+            background-color: #bc1823;
+            color: #ffffff;
+            padding: 12px 32px;
+            border-radius: 9999px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-primary:active { transform: scale(0.95); }
+        .btn-primary:hover { transform: scale(1.05); background-color: #bc1823; }
+
+        .btn-icon {
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none; 
+        }
+        .btn-icon:hover { transform: translate(-50%, 0) scale(1.1) !important; background-color: #bc1823; }
+
+        /* --- ANIMASI --- */
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(var(--rot)); }
+            50% { transform: translateY(-20px) rotate(var(--rot)); }
+        }
+
+        @keyframes spin-place {
+            from { transform: rotate(var(--rot)); }
+            to { transform: rotate(calc(var(--rot) + 360deg)); }
+        }
+
+        @keyframes shake-click {
+            0% { transform: scale(1) rotate(0deg); }
+            20% { transform: scale(1.15) rotate(10deg); }
+            40% { transform: scale(1.15) rotate(-10deg); }
+            60% { transform: scale(1.15) rotate(5deg); }
+            80% { transform: scale(1.15) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        .floating-pancake {
+            position: absolute;
+            z-index: 0; 
+            width: 180px;
+            height: auto;
+            pointer-events: none;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero-section .floating-pancake,
+        .why-choose-us .floating-pancake {
+            animation: spin-place 20s linear infinite; 
+        }
+
+        .hero-content {
+            z-index: 50; 
+            position: relative;
+        }
+
+        /* Posisi Pancake Dekorasi */
+        .fp-1 { --rot: -20deg; top: -160px; right: 77%; width: 300px; }
+        .fp-2 { --rot: 10deg; top: -120px; left: 30%; width: 300px; animation-delay: 1s; }
+        .fp-3 { --rot: -188deg; top: -140px; right: -10%; width: 300px; animation-delay: 2s; }
+        .fp-4 { --rot: 60deg; bottom: 10%; left: -10px; width: 300px; animation-delay: 0.5s; }
+        .fp-5 { --rot: 0deg; bottom: -140px; left: 16%; width: 300px; animation-delay: 1.5s; }
+        .fp-7 { --rot: 35deg; bottom: -35%; right: -60px; width: 300px; animation-delay: 1s; } 
+        .fp-8 { --rot: 160deg; bottom: 130px; left: 80%; width: 300px; animation-delay: 3s; }
+        .fp-9 { --rot: 10deg; bottom: -4%; right: 210px; width: 300px; animation-delay: 0.5s; }
+        .fp-10 { --rot: 49deg; bottom: 68%; right: 250px; width: 300px; animation-delay: 2s; } 
+        .fp-11 { --rot: 35deg; top: -130px; right: -60px; width: 300px; animation-delay: 1s; }
+        .fp-12 { --rot: 0deg; bottom: 515px; left: 16%; width: 300px; animation-delay: 1.5s; }
+
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .input-pill {
+            border-radius: 9999px;
+            border: none;
+            padding: 12px 20px;
+            width: 100%;
+            outline: none;
+            transition: transform 0.2s;
+        }
+        .input-pill:focus { transform: scale(1.02); box-shadow: 0 0 0 2px #bc1823; }
+
+        /* Utility Sembunyikan Halaman */
+        .hidden-page { display: none !important; }
+        
+        /* Notifikasi Custom */
+        #customAlert {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px); 
+            background: #bc1823;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); 
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #customAlert.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* --- PIZZA APP STYLES (INTEGRATED) --- */
+        #app-root {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--color-red);
+            background-image: radial-gradient(#a32e19 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: 9000;
+            overflow-y: auto;
+            color: var(--color-cream);
+        }
+        
+        #app-root h1, #app-root h2, #app-root h3, #app-root .brand-font, #app-root button, #app-root .btn-action {
+            font-family: 'Helvetica World', Helvetica, Arial, sans-serif !important;
+            letter-spacing: 0.5px;
+        }
+
+        .section-view {
+            display: none;
+            min-height: 100vh;
+            animation: fadeIn 0.4s ease-in-out;
+            padding-bottom: 20px; 
+            padding-top: 20px;
+        }
+        .section-view.active { display: flex; flex-direction: column; }
+        #view-payment.section-view { padding: 0; align-items: center; justify-content: center; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pizza Stage */
+        .pizza-stage {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+            animation: floatPizza 3s ease-in-out infinite;
+        }
+        @media (min-width: 768px) {
+            .pizza-stage { width: 450px; height: 450px; }
+        }
+        .pizza-shadow {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 20px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 50%;
+            filter: blur(8px);
+            animation: shadowScale 3s ease-in-out infinite;
+            z-index: 0;
+        }
+        @keyframes floatPizza {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes shadowScale {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.4; }
+            50% { transform: translateX(-50%) scale(0.8); opacity: 0.2; }
+        }
+
+        /* Pizza Components */
+        .pizza-base {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #e8a855;
+            border-radius: 50%;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+            overflow: hidden; 
+            z-index: 10;
+            background-image: radial-gradient(circle at 50% 50%, #ffcc00 65%, #d48c3d 66%, #c47c2d 70%);
+        }
+        .topping {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 20;
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.3));
+        }
+        @media (min-width: 768px) { .topping { width: 55px; height: 55px; } }
+
+        @keyframes fallAndSpin {
+            0% { top: -200px; opacity: 0; transform: scale(1.5) rotate(0deg); }
+            60% { opacity: 1; }
+            100% { top: var(--target-top); opacity: 1; transform: scale(1) rotate(var(--target-rot)); }
+        }
+
+        /* Buttons & Controls */
+        .btn-topping {
+            background-color: var(--color-white);
+            color: #4a4a4a;
+            border: none;
+            font-weight: 600;
+            border-radius: 12px;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 4px;
+            position: relative;
+            overflow: hidden;
+            height: 80px; 
+        }
+        .btn-topping:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            color: var(--color-red);
+        }
+        .btn-topping:hover svg path, .btn-topping:hover svg circle, .btn-topping:hover svg rect { stroke: var(--color-red); }
+        .btn-topping:active { transform: scale(0.95); }
+        .topping-svg {
+            width: 28px;
+            height: 28px;
+            margin-bottom: 4px;
+            stroke: var(--color-red);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: all 0.2s;
+            opacity: 0.8;
+        }
+        .btn-topping:hover .topping-svg { opacity: 1; }
+        .btn-action { letter-spacing: 1px; transition: transform 0.2s; font-weight: bold; }
+        .btn-action:active { transform: scale(0.95); }
+
+        /* Payment UI */
+        .payment-container {
+            background-color: #FFFFFF;
+            border-radius: 0px; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            border: none;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: black;
+        }
+        .payment-method-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border: 2px solid #f3f3f3; 
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fff;
+        }
+        .payment-method-item:hover { background-color: #fafafa; }
+        .payment-method-item.active-method { border-color: #bc1823; background-color: #fff5f5; }
+        .payment-icon-box {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px; 
+            color: #bc1823;
+            background: #fff;
+            border: 1px solid #eee;
+            margin-right: 14px;
+            font-size: 1.2rem;
+        }
+        .payment-footer {
+            background: white;
+            border-top: 1px solid #eee;
+            padding: 16px 24px;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+            z-index: 50;
+        }
+        .ticket-stub {
+            background-color: #FFFFFF;
+            color: #000000;
+            border-radius: 0px;
+            position: relative;
+            background-image: radial-gradient(circle at 10px 0, transparent 8px, #FFFFFF 8.5px);
+            background-size: 20px 20px;
+            background-position: top center;
+            background-repeat: repeat-x;
+            padding-top: 20px;
+            border-top: none;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ALERT BOX -->
+    <div id="customAlert">
+        <span>✅</span>
+        <span id="alertMsg">Notification Message</span>
+    </div>
+
+    <!-- === HALAMAN 1: HOME (Landing Page Asli) === -->
+    <div id="home-page">
+        <!-- Hero Section -->
+        <section class="hero-section bg-cream">
+            <!-- Background Images (Layer Belakang) -->
+            <img src="gambar1.png" onerror="this.src='https://placehold.co/350x350/e8b67d/70412f?text=Pancake'" class="floating-pancake fp-1">
+            <img src="gambar1.png" onerror="this.src='https://placehold.co/350x350/e8b67d/70412f?text=Pancake'" class="floating-pancake fp-2">
+            <img src="gambar1.png" onerror="this.src='https://placehold.co/350x350/e8b67d/70412f?text=Pancake'" class="floating-pancake fp-3">
+            <img src="gambar1.png" onerror="this.src='https://placehold.co/350x350/e8b67d/70412f?text=Pancake'" class="floating-pancake fp-4">
+            <img src="gambar1.png" onerror="this.src='https://placehold.co/350x350/e8b67d/70412f?text=Pancake'" class="floating-pancake fp-5">
+            <img src="gambar1.png" onerror="this.src='https://placehold.co/350x350/e8b67d/70412f?text=Pancake'" class="floating-pancake fp-7">
+            <img src="gambar1.png" onerror="this.src='https://placehold.co/350x350/e8b67d/70412f?text=Pancake'" class="floating-pancake fp-8">
+            <img src="gambar1.png" onerror="this.src='https://placehold.co/350x350/e8b67d/70412f?text=Pancake'" class="floating-pancake fp-9">
+            <img src="gambar1.png" onerror="this.src='https://placehold.co/350x350/e8b67d/70412f?text=Pancake'" class="floating-pancake fp-10">
+
+            <!-- Content Teks (Layer Depan) -->
+            <div class="hero-content max-w-4xl px-1" data-aos="zoom-in" data-aos-duration="1000">
+                <h1 class="font-bold text-4xl md:text-6xl lg:text-7xl text-black leading-tight mb-20">
+                    Craving a Pizza Made<br>Exactly Your Way?
+                </h1>
+                <h1 class="font-bold text-2xl md:text-6xl lg:text-6xl text-black leading-tight mb-10">
+                    We Got You!
+                </h1>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="why-choose-us bg-white py-20 px-4 relative overflow-hidden">
+            <img src="gambar1.png" onerror="this.src='https://placehold.co/350x350/e8b67d/70412f?text=Pancake'" class="floating-pancake fp-11">
+            <img src="gambar1.png" onerror="this.src='https://placehold.co/350x350/e8b67d/70412f?text=Pancake'" class="floating-pancake fp-12">
+
+            <div class="max-w-6xl mx-auto text-center relative z-10">
+                <h2 class="text-5xl md:text-6xl lg:text-7xl text-black font-black leading-[1.05] tracking-tight mb-4" data-aos="fade-up">Why Choose Us?</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mb-16 text-lg" data-aos="fade-up" data-aos-delay="100">
+                    We don't believe in one-flavor-fits-all. Here, you build your pizza from scratch.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-6 justify-items-center max-w-3xl mx-auto">
+                    
+                    <!-- Card 1 -->
+                    <div class="w-full max-w-[230px]" data-aos="fade-up" data-aos-delay="200">
+                        <div class="bg-[#bc1823] rounded-xl px-2 pt-0 pb-14 relative text-center transition hover:scale-105 duration-300 shadow-md hover:shadow-xl">
+                            <!-- Image -->
+                            <img src="gambar2.png" onerror="this.src='https://placehold.co/400x300/e8b67d/70412f?text=Build+It'" class="w-full h-56 object-contain -mt-2">
+                            
+                            <!-- Text Closer to Image -->
+                            <h3 class="font-bold text-white text-lg -mt-8 mb-1 tracking-wide uppercase">BUILD IT</h3>
+                            <p class="text-white text-s leading-snug px-1">Create your pizza from a simple base</p>
+                            
+                            <!-- Button Inside -->
+                            <button onclick="goToCreatePage()" class="btn-icon bg-white text-[#bc1823] w-8 h-8 rounded-full flex items-center justify-center absolute bottom-3 left-1/2 -translate-x-1/2 shadow-lg border-4 border-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="w-full max-w-[230px]" data-aos="fade-up" data-aos-delay="300">
+                        <div class="bg-[#bc1823] rounded-xl px-2 pt-0 pb-14 relative text-center transition hover:scale-105 duration-300 shadow-md hover:shadow-xl">
+                            <img src="gambar3.png" onerror="this.src='https://placehold.co/400x300/e8b67d/70412f?text=Play+It'" class="w-full h-56 object-contain -mt-2">
+                            <h3 class="font-bold text-white text-lg -mt-8 mb-1 tracking-wide uppercase">PLAY IT</h3>
+                            <p class="text-white text-s leading-snug px-1">Customize toppings like a fun interactive game</p>
+                            <button onclick="goToCreatePage()" class="btn-icon bg-white text-[#bc1823] w-8 h-8 rounded-full flex items-center justify-center absolute bottom-3 left-1/2 -translate-x-1/2 shadow-lg border-4 border-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 3 -->
+                    <div class="w-full max-w-[230px]" data-aos="fade-up" data-aos-delay="400">
+                        <div class="bg-[#bc1823] rounded-xl px-2 pt-0 pb-14 relative text-center transition hover:scale-105 duration-300 shadow-md hover:shadow-xl">
+                            <img src="gambar4.png" onerror="this.src='https://placehold.co/400x300/e8b67d/70412f?text=Enjoy+It'" class="w-full h-56 object-contain -mt-2">
+                            <h3 class="font-bold text-white text-lg -mt-8 mb-1 tracking-wide uppercase">ENJOY IT</h3>
+                            <p class="text-white text-s leading-snug px-1">Taste the pizza you designed yourself</p>
+                            <button onclick="goToCreatePage()" class="btn-icon bg-white text-[#bc1823] w-8 h-8 rounded-full flex items-center justify-center absolute bottom-3 left-1/2 -translate-x-1/2 shadow-lg border-4 border-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- BUILD YOUR DREAM PIZZA -->
+        <section class="bg-white py-10 relative overflow-hidden" data-aos="fade-left">
+            <div class="max-w-7xl mx-auto px-10 md:px-16 flex flex-col md:flex-row items-center relative">
+
+                <!-- Text Side -->
+                <div class="w-full md:w-1/2 relative z-10 mb-10 md:mb-0">
+                    <h2 class="text-5xl md:text-6xl lg:text-7xl text-black font-black leading-[1.05] tracking-tight">
+                        Build Your<br>Dream Pizza
+                    </h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto mb-16 text-lg mt-2">
+                        Choose your toppings to make it, just the way you like it.
+                    </p>
+                    <button onclick="goToCreatePage()" class="btn-primary text-lg shadow-lg">Create Yours! &nbsp; &gt;</button>
+                </div>
+    
+                <div>
+                    <!-- Floating Toppings (Relative to text area) -->
+                    <!-- Gambar 6: Butter -->
+                    <img onclick="triggerShake(this)" src="gambar6.png" onerror="this.src='https://placehold.co/100x100/FFFDD0/000?text=Butter'" alt="Butter" class="cursor-pointer absolute top-[130px] right-[360px] w-36" style="animation: float 4s ease-in-out infinite;">
+                    <!-- Gambar 7: Almond -->
+                    <img onclick="triggerShake(this)" src="gambar7.png" onerror="this.src='https://placehold.co/100x80/D2691E/fff?text=Almond'" alt="Almond" class="cursor-pointer absolute top-[350px] right-[380px] w-36" style="animation: float 5s ease-in-out infinite 1s;">
+                    <!-- Gambar 5: Strawberry -->
+                    <img onclick="triggerShake(this)" src="gambar5.png" onerror="this.src='https://placehold.co/100x100/FF0000/fff?text=Strawberry'" alt="Strawberry" class="cursor-pointer absolute top-[-40px] right-[210px] w-36" style="animation: float 4.5s ease-in-out infinite 0.5s;">
+                    <!-- Gambar 8: Blueberry -->
+                    <img onclick="triggerShake(this)" src="gambar8.png" onerror="this.src='https://placehold.co/80x80/00008B/fff?text=Blueberry'" alt="Blueberry" class="cursor-pointer absolute top-[560px] right-[220px] w-52" style="animation: float 5.5s ease-in-out infinite 2s;">
+                </div>
+    
+                <!-- Image Side -->
+                <div class="w-full md:w-1/2 relative flex justify-center md:justify-end">
+                    <!-- Main Pancake (Gambar 1) -->
+                    <img onclick="triggerShake(this)" src="gambar1.png" onerror="this.src='https://placehold.co/500x500/e8b67d/70412f?text=Pancake'" alt="Giant Pancake" class="cursor-pointer left-[280px] md:w-30 rounded-full relative z-10 transition duration-500 hover:rotate-12">
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS & FORM -->
+        <section class="bg-[#bc1823] py-6 px-4">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-10" data-aos="fade-down">
+                    <p class="text-white text-s uppercase tracking-widest mb-1">Come and Join</p>
+                    <h2 class="text-white text-2xl font-bold">Our Happy Customers</h2>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-10 items-start">
+                    
+                    <!-- Left: Reviews -->
+                    <div class="w-full md:w-1/2 space-y-4" id="reviewsContainer" data-aos="fade-right">
+                        <!-- Review 1 -->
+                        <div class="bg-white rounded-xl p-4 shadow-lg transition hover:-translate-y-1">
+                            <div class="flex items-center mb-1">
+                                <span class="text-yellow-400 text-s">★★★★★</span>
+                                <span class="ml-2 font-bold text-s">Kim Dokja</span>
+                            </div>
+                            <p class="text-s text-gray-600">What I built on the screen came out perfect in real life.</p>
+                        </div>
+                        <!-- Review 2 -->
+                        <div class="bg-white rounded-xl p-4 shadow-lg transition hover:-translate-y-1">
+                            <div class="flex items-center mb-1">
+                                <span class="text-yellow-400 text-s">★★★★★</span>
+                                <span class="ml-2 font-bold text-s">Ren Honjo</span>
+                            </div>
+                            <p class="text-s text-gray-600">The website is super interactive and the pizza came exactly how I designed it. Fluffy, warm, and totally worth it.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Form -->
+                    <div class="w-full md:w-1/2 space-y-3" data-aos="fade-left">
+                        <input type="email" id="reviewEmail" placeholder="Email address" class="input-pill text-sm shadow-sm">
+                        <textarea id="reviewText" placeholder="Write a review" rows="3" class="w-full rounded-2xl p-4 text-sm border-none outline-none resize-none shadow-sm"></textarea>
+                        <button onclick="submitReview()" class="bg-white text-black px-6 py-2 rounded-full text-s tracking-wider hover:opacity-90">Send review</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="bg-cream py-20 px-1 border-b border-gray-200">
+            <div class="max-w-xl mx-auto text-center" data-aos="zoom-in">
+                <h3 class="text-black text-2xl font-bold">Join in and get 15% Off!</h3>
+                <p class="text-s text-gray-600 mb-4">Subscribe to our newsletter and get 15% off discount code.</p>
+                <div class="flex gap-2 justify-center">
+                    <input type="text" placeholder="Email address" class="rounded-full px-4 py-2 w-64 text-sm border border-transparent focus:border-brown outline-none shadow-sm">
+                    <button id="btnSubscribe" onclick="subscribe()" class="bg-[#bc1823] text-white px-6 py-2 rounded-full text-s tracking-wider hover:opacity-90 transition active:scale-95">Subscribe</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Maps -->
+        <footer class="bg-brown py-10 px-4 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto relative z-10 flex flex-col items-center">
+                
+                <!-- Judul -->
+                <h2 class="text-5xl md:text-6xl lg:text-7xl text-white font-black leading-[1.05] tracking-tight mb-4" data-aos="fade-down">Visit Us</h2>
+                
+                <!-- Main Layout -->
+                <div class="flex flex-col lg:flex-row items-center justify-center relative w-full px-4">
+                    
+                    <!-- 1. Gambar Pancake (Bulat - 384px height) -->
+                    <div class="relative z-20 lg:w-96 lg:h-96 shrink-0 rounded-full overflow-hidden border-[6px] border-[#e6dcd0] shadow-2xl group cursor-pointer lg:-mr-48 -mb-10 lg:mb-0" onclick="triggerShake(this)" data-aos="zoom-in">
+                        <!-- Image: Gambar 9 -->
+                        <img src="gambar9.png" onerror="this.src='https://placehold.co/600x600/e8b67d/70412f?text=Pancakes'" alt="Pancake Plate" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        
+                        <!-- Overlay -->
+                        <div class="absolute inset-0 bg-black/50 transition-colors duration-300 group-hover:bg-black/40"></div>
+                        
+                        <!-- Text Opening Hours -->
+                        <div class="absolute inset-0 flex flex-col justify-center items-center text-center text-white p-6">
+                            <h4 class="font-bold text-3xl mb-4">Opening Hours</h4>
+                            <div class="space-y-2 text-lg font-medium">
+                                <p>Mon - Fri: 7am - 10pm</p>
+                                <p>Saturday: 8am - 10pm</p>
+                                <p>Sunday: 8am - 11pm</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Kartu Cream (Map & Info - 384px height to match circle) -->
+                    <div class="relative z-10 w-full max-w-4xl flex flex-col" data-aos="fade-right" data-aos-delay="200">
+                        
+                        <!-- Cream Card -->
+                        <div class="w-full bg-cream rounded-[1.5rem] p-3 lg:pl-56 lg:pr-4 shadow-xl flex flex-col justify-center h-auto lg:h-95 gap-2">
+                            <!-- Map (Tinggi disesuaikan) -->
+                            <div class="w-full h-48 lg:h-52 rounded-2xl overflow-hidden border-2 border-white shadow-inner">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.3056469600983!2d106.87635387499035!3d-6.195694293792015!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f4be6e87fe75%3A0x6f3e18a28796850c!2sUniversitas%20Negeri%20Jakarta!5e0!3m2!1sen!2sid!4v1699999999999!5m2!1sen!2sid" 
+                                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                                </iframe>
+                            </div>
+
+                            <!-- Location Info (One Line Address) -->
+                            <div class="text-left">
+                                <h4 class="text-black text-2xl font-bold">Location</h4>
+                                <p class="text-s text-gray-600 mb-4">
+                                    Jl. R.Mangun Muka Raya, Rawamangun, Jakarta Timur 13220
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Social Media (Clean Icons) -->
+                        <div class="mt-4 pl-6 lg:pl-40 flex items-center gap-6 text-white/90">
+                            <a href="#" class="flex items-center gap-2 hover:text-white transition group">
+                                <i class="fab fa-instagram text-2xl group-hover:scale-110 transition"></i>
+                                <span class="text-lg font-medium tracking-wide">@hapizza_pages</span>
+                            </a>
+                            <a href="#" class="flex items-center gap-2 hover:text-white transition group">
+                                <i class="fab fa-whatsapp text-2xl group-hover:scale-110 transition"></i>
+                                <span class="text-lg font-medium tracking-wide">099-877-112-873</span>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </footer>
+    </div>
+
+    <!-- === HALAMAN 2: APP PIZZA (Integrated) === -->
+    <div id="app-root" class="hidden-page">
+        
+        <!-- VIEW 1: CUSTOMIZE -->
+        <div id="view-customize" class="section-view active container mx-auto px-4">
+            
+            <div class="text-center mb-4 pt-2 relative">
+                <!-- Tombol Kembali ke Home -->
+                <button onclick="goToHome()" class="absolute top-2 left-0 text-white/70 hover:text-white flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i> Home
+                </button>
+
+                <h2 class="text-3xl md:text-4xl text-white mb-1 drop-shadow-md font-bold">Customize Your Pizza</h2>
+                <p class="text-white/80 text-lg">Choose your favorite toppings!</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-6 mt-4">
+                <!-- Left: Pizza Stage -->
+                <div class="flex justify-center items-center w-full lg:w-auto transform scale-90 md:scale-100">
+                    <div class="pizza-stage">
+                        <div class="pizza-base" id="pizza-canvas">
+                            <div class="w-full h-full bg-[#fbc02d] relative overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-tr from-[#e65100]/40 to-transparent"></div>
+                                <div class="absolute inset-0 border-[15px] border-[#d84315] rounded-full"></div>
+                                <div id="toppings-layer" class="absolute inset-[15px] rounded-full overflow-hidden"></div>
+                            </div>
+                        </div>
+                        <div class="pizza-shadow"></div>
+                    </div>
+                </div>
+
+                <!-- Right: Controls -->
+                <div class="w-full max-w-lg">
+                    <div class="bg-white p-5 rounded-3xl border border-[#bc1823]/20 shadow-xl">
+                        <div class="flex justify-between items-end mb-4 border-b border-gray-100 pb-3">
+                            <span class="text-2xl text-[#bc1823] font-bold">Toppings Menu</span>
+                            <div class="text-right">
+                                <span class="text-xs text-gray-400 block">Total Price</span>
+                                <span class="text-2xl font-bold brand-font text-[#bc1823]" id="total-price-display">Rp 45.000</span>
+                            </div>
+                        </div>
+
+                        <!-- Topping Grid -->
+                        <div class="grid grid-cols-4 gap-2 mb-5">
+                            <!-- Paprika -->
+                            <button onclick="addTopping('Paprika', 9000, 'paprika')" class="btn-topping group">
+                                <svg class="topping-svg" viewBox="0 0 24 24"><path d="M12 2C7 2 4 6 4 10c0 5 3 9 8 9s8-4 8-9c0-4-3-8-8-8z"></path><path d="M12 2v5"></path></svg>
+                                <span class="text-xs font-bold">Paprika</span>
+                                <span class="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded-full mt-1 font-bold">+9k</span>
+                            </button>
+                            <!-- Moza -->
+                            <button onclick="addTopping('Mozzarella', 10000, 'moza')" class="btn-topping group">
+                                <svg class="topping-svg" viewBox="0 0 24 24"><path d="M6 8l3-2 M14 6l-2 4 M5 14l4 2 M16 15l-3 3 M11 12l4-1"></path></svg>
+                                <span class="text-xs font-bold">Moza</span>
+                                <span class="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded-full mt-1 font-bold">+10k</span>
+                            </button>
+                            <!-- Tomato -->
+                            <button onclick="addTopping('Tomato', 6000, 'tomato')" class="btn-topping group">
+                                <svg class="topping-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2v20 M2 12h20" stroke-opacity="0.3"></path><circle cx="8" cy="8" r="1" fill="currentColor"></circle><circle cx="16" cy="8" r="1" fill="currentColor"></circle><circle cx="8" cy="16" r="1" fill="currentColor"></circle><circle cx="16" cy="16" r="1" fill="currentColor"></circle></svg>
+                                <span class="text-xs font-bold">Tomato</span>
+                                <span class="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded-full mt-1 font-bold">+6k</span>
+                            </button>
+                            <!-- Ham -->
+                            <button onclick="addTopping('Ham', 12000, 'ham')" class="btn-topping group">
+                                <svg class="topping-svg" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M4 12h16 M12 4v16" stroke-opacity="0.3"></path></svg>
+                                <span class="text-xs font-bold">Ham</span>
+                                <span class="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded-full mt-1 font-bold">+12k</span>
+                            </button>
+                            <!-- Tuna -->
+                            <button onclick="addTopping('Tuna', 13000, 'tuna')" class="btn-topping group">
+                                <svg class="topping-svg" viewBox="0 0 24 24"><path d="M2 12s4-4 9-4 9 4 9 4-4 4-9 4-9-4-9-4z"></path><circle cx="16" cy="10" r="1" fill="currentColor"></circle><path d="M20 12l2-2v4l-2-2"></path></svg>
+                                <span class="text-xs font-bold">Tuna</span>
+                                <span class="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded-full mt-1 font-bold">+13k</span>
+                            </button>
+                            <!-- Mushroom -->
+                            <button onclick="addTopping('Mushroom', 8000, 'mushroom')" class="btn-topping group">
+                                <svg class="topping-svg" viewBox="0 0 24 24"><path d="M4 12c0-5 3-8 8-8s8 3 8 8v2H4v-2z"></path><path d="M10 14v6h4v-6"></path></svg>
+                                <span class="text-xs font-bold">Mushroom</span>
+                                <span class="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded-full mt-1 font-bold">+8k</span>
+                            </button>
+                            <!-- Onion -->
+                            <button onclick="addTopping('Onion', 6000, 'onion')" class="btn-topping group">
+                                <svg class="topping-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle></svg>
+                                <span class="text-xs font-bold">Onion</span>
+                                <span class="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded-full mt-1 font-bold">+6k</span>
+                            </button>
+                            <!-- Pepperoni -->
+                            <button onclick="addTopping('Pepperoni', 14000, 'pepperoni')" class="btn-topping group">
+                                <svg class="topping-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="16" cy="10" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="10" cy="16" r="1.5" fill="currentColor" stroke="none"></circle></svg>
+                                <span class="text-xs font-bold">Pepperoni</span>
+                                <span class="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded-full mt-1 font-bold">+14k</span>
+                            </button>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button onclick="resetPizza()" class="btn-action w-1/3 bg-gray-100 text-[#bc1823] py-3 rounded-xl text-sm shadow hover:bg-gray-200">
+                                <i class="fas fa-rotate-left mr-1"></i> RESET
+                            </button>
+                            <button onclick="goToPayment()" class="btn-action w-2/3 bg-[#bc1823] text-white py-3 rounded-xl text-lg shadow-lg hover:bg-[#a32e19] flex items-center justify-center gap-2">
+                                <span>Pay</span> <i class="fas fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: PAYMENT (Full Height, Bottom Action) -->
+        <div id="view-payment" class="section-view container mx-auto">
+            <div class="max-w-md w-full payment-container relative">
+                <!-- Header -->
+                <div class="bg-white p-4 border-b border-gray-100 flex items-center justify-between z-10 sticky top-0">
+                     <button onclick="backToCustomize()" class="text-gray-400 hover:text-[#bc1823]">
+                        <i class="fas fa-arrow-left text-lg"></i>
+                    </button>
+                    <h2 class="text-xl text-center brand-font text-[#bc1823] font-bold flex-1">Payment</h2>
+                    <div class="w-6"></div> 
+                </div>
+
+                <!-- Content Area -->
+                <div id="payment-content-area" class="flex-1 overflow-y-auto bg-white relative">
+                    <!-- STATE 1: SELECTION LIST -->
+                    <div id="payment-selection-list" class="p-4 pb-32">
+                        <!-- Order Summary -->
+                        <div class="mb-6">
+                            <p class="text-xs text-gray-400 mb-2 uppercase tracking-wider font-bold">Order Details</p>
+                            <div class="bg-gray-50 p-4 border border-gray-100 rounded-lg">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-700">Pizza Base</span>
+                                    <span class="font-bold text-gray-900">Rp 45.000</span>
+                                </div>
+                                <div id="order-summary-list" class="text-sm space-y-1 mb-2 border-b border-dashed border-gray-300 pb-2"></div>
+                                <div class="flex justify-between items-center pt-1 text-gray-500 text-xs">
+                                    <span>*Tax included</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-gray-400 mb-2 uppercase tracking-wider font-bold">Select Payment Method</p>
+                        <div class="flex flex-col">
+                            <div class="payment-method-item" id="method-qris" onclick="selectMethod('qris')">
+                                <div class="payment-icon-box"><i class="fas fa-qrcode"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-gray-800 text-sm">QRIS</h4>
+                                    <p class="text-xs text-gray-400">Instant Scan</p>
+                                </div>
+                                <div class="radio-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
+                                    <div class="inner-dot w-2.5 h-2.5 rounded-full bg-[#bc1823] opacity-0 transition-opacity"></div>
+                                </div>
+                            </div>
+                            <div class="payment-method-item" id="method-va" onclick="selectMethod('va')">
+                                <div class="payment-icon-box"><i class="fas fa-university"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-gray-800 text-sm">Virtual Account</h4>
+                                    <p class="text-xs text-gray-400">Automatic Check</p>
+                                </div>
+                                <div class="radio-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
+                                    <div class="inner-dot w-2.5 h-2.5 rounded-full bg-[#bc1823] opacity-0 transition-opacity"></div>
+                                </div>
+                            </div>
+                            <div class="payment-method-item" id="method-ewallet" onclick="selectMethod('ewallet')">
+                                <div class="payment-icon-box"><i class="fas fa-wallet"></i></div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-gray-800 text-sm">E-Wallet</h4>
+                                    <p class="text-xs text-gray-400">OVO / Dana / Gopay</p>
+                                </div>
+                                <div class="radio-indicator w-5 h-5 rounded-full border-2 border-gray-300 flex items-center justify-center">
+                                    <div class="inner-dot w-2.5 h-2.5 rounded-full bg-[#bc1823] opacity-0 transition-opacity"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STATE 2: DETAIL VIEWS -->
+                    <div id="detail-views-container" class="hidden p-4 h-full flex flex-col items-center justify-center">
+                        <!-- QRIS DETAIL -->
+                        <div id="detail-qris" class="hidden w-full h-full flex flex-col items-center justify-center">
+                            <div class="text-center">
+                                <h3 class="font-bold text-xl mb-1 text-gray-800">Scan QRIS</h3>
+                                <p class="text-sm text-gray-500 mb-6">Complete payment within 15 mins</p>
+                                <div class="bg-white p-4 inline-block mx-auto border-2 border-[#bc1823] rounded-xl mb-6 shadow-sm">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=PizzariaPayment" alt="QRIS" class="w-48 h-48">
+                                </div>
+                            </div>
+                            <button onclick="processPayment()" class="w-full py-4 rounded-xl bg-[#bc1823] text-white font-bold shadow-lg hover:bg-[#90121b] mt-8">Check Payment Status</button>
+                            <button onclick="backToSelection()" class="mt-4 text-gray-400 text-sm underline">Change Method</button>
+                        </div>
+                        <!-- VA DETAIL -->
+                        <div id="detail-va" class="hidden w-full h-full flex flex-col justify-start pt-10">
+                            <h3 class="font-bold text-xl mb-6 text-center text-gray-800">Virtual Account Transfer</h3>
+                            <div class="space-y-4 w-full">
+                                <div class="p-4 border border-gray-200 rounded-xl bg-gray-50 flex justify-between items-center">
+                                    <div class="flex items-center gap-3"><div class="w-8 h-8 bg-blue-100 rounded flex items-center justify-center text-blue-700 font-bold text-xs">BCA</div><span class="font-bold text-gray-700 text-sm">BCA</span></div>
+                                    <span class="font-mono text-[#bc1823] font-bold select-all text-lg">880123456789</span>
+                                </div>
+                                <div class="p-4 border border-gray-200 rounded-xl bg-gray-50 flex justify-between items-center">
+                                    <div class="flex items-center gap-3"><div class="w-8 h-8 bg-orange-100 rounded flex items-center justify-center text-orange-700 font-bold text-xs">BNI</div><span class="font-bold text-gray-700 text-sm">BNI</span></div>
+                                    <span class="font-mono text-[#bc1823] font-bold select-all text-lg">990123456789</span>
+                                </div>
+                            </div>
+                            <div class="flex-1"></div>
+                            <button onclick="processPayment()" class="w-full py-4 rounded-xl bg-[#bc1823] text-white font-bold shadow-lg hover:bg-[#90121b] mb-4">I Have Transferred</button>
+                            <button onclick="backToSelection()" class="w-full py-4 rounded-xl border border-gray-200 text-gray-500 font-bold">Back</button>
+                        </div>
+                        <!-- EWALLET DETAIL -->
+                        <div id="detail-ewallet" class="hidden w-full h-full flex flex-col items-center justify-center pt-10">
+                            <div class="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mb-6 text-[#bc1823] text-3xl"><i class="fas fa-wallet"></i></div>
+                            <h3 class="font-bold text-xl mb-2 text-gray-800">E-Wallet Transfer</h3>
+                            <p class="text-sm text-gray-500 mb-8 px-4 text-center">Please transfer to our official number according to the total bill below.</p>
+                            <div class="bg-gray-50 p-6 border border-gray-200 rounded-2xl w-full text-center mb-8">
+                                <p class="text-xs text-gray-400 mb-2 uppercase tracking-wide">Destination Number</p>
+                                <span class="text-2xl font-mono font-bold text-[#bc1823] select-all">0812-3456-7890</span>
+                                <p class="text-xs text-gray-400 mt-2">a.n Hapizza Official</p>
+                            </div>
+                            <button onclick="processPayment()" class="w-full py-4 rounded-xl bg-[#bc1823] text-white font-bold shadow-lg hover:bg-[#90121b] mb-4">Confirm Payment</button>
+                            <button onclick="backToSelection()" class="text-gray-400 text-sm underline">Change Method</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div id="payment-footer" class="payment-footer absolute bottom-0 w-full">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-gray-500 font-medium">Total Bill</span>
+                        <span class="text-xl font-bold text-[#bc1823]" id="footer-total-price">Rp 45.000</span>
+                    </div>
+                    <button id="btn-confirm-method" onclick="confirmMethod()" disabled class="w-full py-4 rounded-xl bg-gray-300 text-white font-bold text-lg shadow-sm transition-all disabled:cursor-not-allowed">
+                        Continue Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: SUCCESS -->
+        <div id="view-success" class="section-view container mx-auto px-2 py-4 items-center justify-center">
+            <div class="max-w-sm w-full ticket-stub p-4 shadow-2xl text-center transform transition-all duration-700 scale-90 opacity-0" id="success-card">
+                <div class="w-24 h-24 bg-[#bc1823] rounded-full mx-auto flex items-center justify-center text-white text-4xl mb-6 shadow-md">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h2 class="text-2xl brand-font text-[#bc1823] mb-2 font-bold">Order Received!</h2>
+                <p class="text-gray-600 mb-6 text-sm">Thank you for ordering.</p>
+                <div class="border-y-2 border-dashed border-gray-300 py-6 mb-6 bg-white">
+                    <p class="text-xs uppercase tracking-widest text-gray-400 mb-2">Queue Number</p>
+                    <div class="text-6xl font-bold text-[#2E5936] brand-font tracking-wider">A-17</div>
+                </div>
+                <div class="bg-gray-50 p-3 mb-4 border border-gray-100">
+                    <p class="text-[#C23B22] font-semibold"><i class="fas fa-fire mr-2"></i>Status: Preparing</p>
+                    <p class="text-xs text-gray-500 mt-1">"Your order is being cooked with love, please wait a moment!"</p>
+                </div>
+                <button onclick="goToHome()" class="text-gray-400 hover:text-[#C23B22] text-sm underline">
+                    Back to Home
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SCRIPTS UTAMA -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // --- 1. CONFIGURATION & LANDING PAGE LOGIC ---
+        window.addEventListener('load', function() {
+            if (typeof AOS !== 'undefined') {
+                AOS.init({ once: false, offset: 100 });
+            }
+        });
+
+        // Navigation
+        function goToCreatePage() {
+            document.getElementById('home-page').classList.add('hidden-page');
+            document.getElementById('app-root').classList.remove('hidden-page');
+            document.getElementById('app-root').classList.add('active'); // ensure display block
+            switchView('view-customize'); // Start at customize
+            window.scrollTo(0,0);
+        }
+
+        function goToHome() {
+            document.getElementById('app-root').classList.add('hidden-page');
+            document.getElementById('app-root').classList.remove('active');
+            document.getElementById('home-page').classList.remove('hidden-page');
+            resetPizza(); // Reset app state when returning home
+            window.scrollTo(0,0);
+        }
+
+        // Custom Alert
+        function showAlert(message) {
+            const alertBox = document.getElementById('customAlert');
+            const alertMsg = document.getElementById('alertMsg');
+            alertMsg.innerText = message;
+            alertBox.classList.add('show');
+            setTimeout(() => { alertBox.classList.remove('show'); }, 3000);
+        }
+
+        // Animation Triggers
+        function triggerShake(el) {
+            const originalAnim = el.style.animation;
+            el.style.animation = 'none';
+            el.offsetHeight; 
+            el.style.animation = 'shake-click 0.5s ease-in-out';
+            setTimeout(() => { el.style.animation = originalAnim; }, 500);
+        }
+
+        // Forms
+        function submitReview() {
+            const text = document.getElementById('reviewText').value;
+            if(text.trim() === "") {
+                showAlert("Please write a review first! ❌");
+                return;
+            }
+            const newReview = `
+                <div class="bg-white rounded-xl p-4 shadow-lg border-l-4 border-brown transition" style="animation: fadeUp 0.5s ease;">
+                    <div class="flex items-center mb-1">
+                        <span class="text-yellow-400 text-s">★★★★★</span>
+                        <span class="ml-2 font-bold text-s">You (Just Now)</span>
+                    </div>
+                    <p class="text-s text-gray-600">${text}</p>
+                </div>
+            `;
+            const container = document.getElementById('reviewsContainer');
+            container.insertAdjacentHTML('afterbegin', newReview);
+            document.getElementById('reviewText').value = "";
+            showAlert("Review successfully sent! ✅");
+        }
+
+        function subscribe() {
+            const btn = document.getElementById('btnSubscribe');
+            btn.innerHTML = "Subscribed ✓";
+            btn.classList.remove('bg-[#70412f]');
+            btn.classList.add('bg-green-600'); 
+            btn.disabled = true; 
+            showAlert("Subscribed! Discount code sent to email. 📧");
+        }
+
+        // --- 2. PIZZA APP LOGIC ---
+        let currentTotal = 45000;
+        const basePrice = 45000;
+        let toppingsCount = 0;
+        let cart = []; 
+        let selectedMethodId = null;
+
+        // Assets
+        const toppingsAssets = {
+            'paprika': `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D32F2F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2C7.03 2 3 6.03 3 11c0 4.97 4.03 9 9 9s9-4.03 9-9c0-4.97-4.03-9-9-9z'/%3E%3Cpath d='M12 2v4'/%3E%3C/svg%3E")`,
+            'moza': `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFF9C4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l4-2 M15 6l-2 4 M4 14l5 2 M16 15l-3 3 M10 12l4-1'/%3E%3C/svg%3E")`,
+            'tomato': `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D32F2F' stroke='%23B71C1C' stroke-width='1'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='8' cy='10' r='1.5' fill='%23FF8A80'/%3E%3Ccircle cx='16' cy='10' r='1.5' fill='%23FF8A80'/%3E%3Ccircle cx='12' cy='15' r='1.5' fill='%23FF8A80'/%3E%3C/svg%3E")`,
+            'ham': `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23F48FB1' stroke='%23C2185B' stroke-width='1'%3E%3Cpath d='M12 3c-4 0-7 3-7 7 0 5 4 8 8 9 5 1 9-3 9-8 0-5-4-8-10-8z'/%3E%3Cpath d='M8 10c2 2 6 2 8 0' stroke='%23F8BBD0' stroke-width='2' fill='none'/%3E%3C/svg%3E")`, 
+            'tuna': `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23F48FB1' stroke='%23C2185B' stroke-width='1'%3E%3Crect x='4' y='4' width='16' height='16' rx='2' ry='2'/%3E%3Cpath d='M8 4v16M16 4v16M4 8h16M4 16h16' stroke='%23F06292' stroke-width='1'/%3E%3C/svg%3E")`, 
+            'mushroom': `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D7CCC8' stroke='%238D6E63' stroke-width='1'%3E%3Cpath d='M12 2C8 2 4 5 4 9h16c0-4-4-7-8-7z'/%3E%3Crect x='10' y='9' width='4' height='8'/%3E%3C/svg%3E")`,
+            'onion': `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2343A047' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 4v2M12 18v2M4 12h2M18 12h2' stroke='%2381C784' stroke-width='1'/%3E%3C/svg%3E")`, 
+            'pepperoni': `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23B71C1C' stroke='%237F0000' stroke-width='1'%3E%3Ccircle cx='12' cy='12' r='11'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%238D0000' opacity='0.5'/%3E%3Ccircle cx='15' cy='11' r='2' fill='%238D0000' opacity='0.5'/%3E%3Ccircle cx='10' cy='16' r='2' fill='%238D0000' opacity='0.5'/%3E%3C/svg%3E")`
+        };
+
+        function formatCurrency(num) {
+            return "Rp " + num.toLocaleString('id-ID');
+        }
+
+        function addTopping(name, price, assetKey) {
+            currentTotal += price;
+            cart.push({ name: name, price: price });
+            document.getElementById('total-price-display').innerText = formatCurrency(currentTotal);
+            updateTotals();
+            
+            // Animation logic
+            const count = 24 + Math.floor(Math.random() * 8); 
+            const layer = document.getElementById('toppings-layer');
+            const containerRadius = layer.offsetWidth / 2 || 150;
+            const rotationOffset = Math.random() * 2 * Math.PI;
+
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.classList.add('topping');
+                piece.style.backgroundImage = toppingsAssets[assetKey];
+                const theta = (i / count) * 2 * Math.PI + rotationOffset + ((Math.random() - 0.5) * 0.5);
+                const r = (containerRadius - 25) * Math.sqrt(Math.random() * 0.85 + 0.15); 
+                const x = r * Math.cos(theta) + containerRadius - 20; 
+                const y = r * Math.sin(theta) + containerRadius - 20;
+                const finalRotation = Math.random() * 360;
+
+                piece.style.left = `${x}px`;
+                piece.style.setProperty('--target-top', `${y}px`);
+                piece.style.setProperty('--target-rot', `${finalRotation}deg`);
+                piece.style.animation = `fallAndSpin 0.8s cubic-bezier(0.25, 1.5, 0.5, 1) forwards`;
+                piece.style.animationDelay = `${Math.random() * 0.3}s`;
+                layer.appendChild(piece);
+            }
+            toppingsCount++;
+        }
+
+        function resetPizza() {
+            const toppings = document.querySelectorAll('.topping');
+            toppings.forEach(t => {
+                t.style.transition = 'all 0.5s ease-out';
+                t.style.opacity = '0';
+                t.style.transform = 'scale(0.5)';
+            });
+            setTimeout(() => {
+                document.getElementById('toppings-layer').innerHTML = '';
+            }, 500);
+            
+            currentTotal = basePrice;
+            cart = [];
+            document.getElementById('total-price-display').innerText = formatCurrency(currentTotal);
+            updateTotals();
+            toppingsCount = 0;
+            selectedMethodId = null;
+            updateSelectionUI();
+        }
+
+        function updateTotals() {
+            const footerTotal = document.getElementById('footer-total-price');
+            if(footerTotal) footerTotal.innerText = formatCurrency(currentTotal);
+        }
+
+        function switchView(viewId) {
+            document.querySelectorAll('.section-view').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById(viewId).classList.add('active');
+            document.getElementById('app-root').scrollTop = 0;
+        }
+
+        function renderOrderSummary() {
+            const listEl = document.getElementById('order-summary-list');
+            listEl.innerHTML = ''; 
+            const summary = {};
+            cart.forEach(item => {
+                if (summary[item.name]) {
+                    summary[item.name].count++;
+                    summary[item.name].total += item.price;
+                } else {
+                    summary[item.name] = { count: 1, price: item.price, total: item.price };
+                }
+            });
+            for (const [name, data] of Object.entries(summary)) {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "flex justify-between text-gray-600";
+                const countText = data.count > 1 ? `x${data.count}` : '';
+                itemDiv.innerHTML = `<span>+ ${name} ${countText}</span><span>${formatCurrency(data.total)}</span>`;
+                listEl.appendChild(itemDiv);
+            }
+            updateTotals();
+        }
+
+        function goToPayment() {
+            renderOrderSummary();
+            backToSelection(); 
+            switchView('view-payment');
+        }
+
+        function backToCustomize() {
+            switchView('view-customize');
+        }
+
+        function selectMethod(id) {
+            selectedMethodId = id;
+            updateSelectionUI();
+        }
+
+        function updateSelectionUI() {
+            document.querySelectorAll('.payment-method-item').forEach(el => {
+                el.classList.remove('active-method');
+                el.querySelector('.inner-dot').classList.remove('opacity-100');
+                el.querySelector('.inner-dot').classList.add('opacity-0');
+            });
+            const btn = document.getElementById('btn-confirm-method');
+            if (selectedMethodId) {
+                const selectedEl = document.getElementById('method-' + selectedMethodId);
+                if(selectedEl) {
+                    selectedEl.classList.add('active-method');
+                    selectedEl.querySelector('.inner-dot').classList.remove('opacity-0');
+                    selectedEl.querySelector('.inner-dot').classList.add('opacity-100');
+                }
+                btn.disabled = false;
+                btn.classList.remove('bg-gray-300');
+                btn.classList.add('bg-[#bc1823]', 'shadow-lg', 'hover:bg-[#90121b]');
+            } else {
+                btn.disabled = true;
+                btn.classList.add('bg-gray-300');
+                btn.classList.remove('bg-[#bc1823]', 'shadow-lg', 'hover:bg-[#90121b]');
+            }
+        }
+
+        function confirmMethod() {
+            if(!selectedMethodId) return;
+            document.getElementById('payment-footer').classList.add('hidden');
+            document.getElementById('payment-selection-list').classList.add('hidden');
+            document.getElementById('detail-views-container').classList.remove('hidden');
+            document.getElementById('detail-qris').classList.add('hidden');
+            document.getElementById('detail-va').classList.add('hidden');
+            document.getElementById('detail-ewallet').classList.add('hidden');
+            document.getElementById('detail-' + selectedMethodId).classList.remove('hidden');
+        }
+
+        function backToSelection() {
+            document.getElementById('payment-footer').classList.remove('hidden');
+            document.getElementById('payment-selection-list').classList.remove('hidden');
+            document.getElementById('detail-views-container').classList.add('hidden');
+        }
+
+        function processPayment() {
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            setTimeout(() => {
+                switchView('view-success');
+                setTimeout(() => {
+                    const card = document.getElementById('success-card');
+                    card.classList.remove('scale-90', 'opacity-0');
+                    card.classList.add('scale-100', 'opacity-100');
+                }, 100);
+                btn.innerText = originalText; 
+            }, 800);
+        }
+    </script>
+</body>
+</html>
